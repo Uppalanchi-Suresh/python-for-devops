@@ -39,8 +39,7 @@ payload = json.dumps( {
       "id": "10006"
     },
     "summary": "First JIRA Ticket",
-  },
-  "update": {}
+  }
 } )
 
 response = requests.request(
