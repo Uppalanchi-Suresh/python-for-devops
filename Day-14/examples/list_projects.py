@@ -2,13 +2,17 @@
 # http://docs.python-requests.org
 import requests
 from requests.auth import HTTPBasicAuth
-import json
+import os
+from dotenv import load_dotenv
 
-url = "https://uppalanchi.atlassian.net/rest/api/3/project"
+url = "https://progressive.atlassian.net/rest/api/3/project/"
 
-API_TOKEN=""
+# Load values from the .env file
+load_dotenv()
 
-auth = HTTPBasicAuth("", API_TOKEN)
+API_TOKEN = os.getenv("api_key")
+
+auth = HTTPBasicAuth("suresh.uppalanchi@globaldata.com", API_TOKEN)
 
 headers = {
   "Accept": "application/json"
@@ -21,8 +25,15 @@ response = requests.request(
    auth=auth
 )
 
-output = json.loads(response.text)
+me = requests.get("https://progressive.atlassian.net/rest/api/3/myself", headers=headers, auth=auth)
+print("Login check:", me.status_code)
 
-name = output[0]["name"]
+if response.status_code == 200:
+    projects = response.json()
+    print("Projects found:", len(projects))
 
-print(name)
+    # Print each project's key and name
+    for project in projects:
+        print(project["key"], "-", project["name"])
+else:
+    print("Error:", response.status_code, response.text)
