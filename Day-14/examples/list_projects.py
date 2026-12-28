@@ -19,10 +19,10 @@ headers = {
 }
 
 response = requests.request(
-   "GET",
-   url,
-   headers=headers,
-   auth=auth
+  "GET",
+  url,
+  headers=headers,
+  auth=auth
 )
 
 me = requests.get("https://progressive.atlassian.net/rest/api/3/myself", headers=headers, auth=auth)

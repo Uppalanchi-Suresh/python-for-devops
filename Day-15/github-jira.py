@@ -9,6 +9,7 @@ app = Flask(__name__)
 
 # Define a route that handles GET requests
 @app.route('/createJira', methods=['POST'])
+
 def createJira():
 
     url = "https://uppalanchi.atlassian.net/rest/api/3/issue"
